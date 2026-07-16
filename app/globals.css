@@ -1,26 +1,107 @@
 @import "tailwindcss";
 
+@theme {
+  --color-background: #FAF8F6;
+  --color-foreground: #222222;
+  
+  --color-ivory: #FAF8F6;
+  --color-beige: #F4EFEA;
+  --color-charcoal: #222222;
+  --color-gold: #D4A373;
+  --color-rosegold: #E0A996;
+  --color-champagne: #E8D8C8;
+  --color-blush: #F5E6E8;
+  --color-cream: #FFFDF9;
+
+  --font-sans: var(--font-inter), sans-serif;
+  --font-serif: var(--font-cormorant), serif;
+
+  /* Awwwards specific ease values */
+  --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-in-out-expo: cubic-bezier(0.87, 0, 0.13, 1);
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --background: #FAF8F6;
+  --foreground: #222222;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+body::-webkit-scrollbar {
+  display: none;
+}
+
+::selection {
+  background-color: #222222;
+  color: #FAF8F6;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+html.lenis {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* Custom luxury glassmorphism */
+.glass-luxury {
+  background: rgba(250, 248, 246, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(224, 169, 150, 0.15);
+}
+
+.glass-dark {
+  background: rgba(34, 34, 34, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(212, 195, 165, 0.15);
+}
+
+/* Light leak overlay */
+.light-leak {
+  background: radial-gradient(circle at 50% -20%, rgba(224, 169, 150, 0.15) 0%, rgba(232, 216, 200, 0.05) 50%, transparent 100%);
+}
+
+.light-leak-gold {
+  background: radial-gradient(circle at 80% 20%, rgba(214, 195, 165, 0.12) 0%, rgba(250, 248, 246, 0) 60%);
+}
+
+/* Gold details */
+.border-gold-subtle {
+  border-color: rgba(212, 163, 115, 0.2);
+}
+
+.border-rosegold-subtle {
+  border-color: rgba(224, 169, 150, 0.25);
+}
+
+/* Text glow */
+.text-glow-gold {
+  text-shadow: 0 0 12px rgba(212, 163, 115, 0.15);
 }
